@@ -70,9 +70,16 @@ for r in (auth.router, scans.router, dashboard.router, content.router, admin.rou
     app.include_router(r)
 
 
+
+app = FastAPI()
+
+@app.get("/")
+async def home():
+    return {"message": "AI CyberShield API is running"}
+
 @app.get("/health")
-async def health_check():
+async def health():
     return {
         "status": "healthy",
-        "message": "AI CyberShield backend is running"
+        "message": "Backend is running"
     }
