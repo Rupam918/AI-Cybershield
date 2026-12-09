@@ -1,0 +1,53 @@
+{
+  "_note": "Hand-written, independent test cases (NOT produced by the synthetic generator). expected: 'safe' or 'malicious'. Used for the sanity evaluation in ml/train.py, the pytest suite and the in-app demo samples.",
+  "url": [
+    {"text": "https://www.google.com/search?q=cyber+security", "expected": "safe"},
+    {"text": "https://github.com/scikit-learn/scikit-learn", "expected": "safe"},
+    {"text": "https://en.wikipedia.org/wiki/Phishing", "expected": "safe"},
+    {"text": "https://www.irctc.co.in/nget/train-search", "expected": "safe"},
+    {"text": "https://www.amazon.in/dp/B09XYZ1234", "expected": "safe"},
+    {"text": "https://docs.python.org/3/library/re.html", "expected": "safe"},
+    {"text": "https://www.nptel.ac.in/courses/106105031", "expected": "safe"},
+    {"text": "https://stackoverflow.com/questions/11227809/why-is-processing-a-sorted-array-faster", "expected": "safe"},
+    {"text": "https://www.hdfcbank.com/personal/pay/cards", "expected": "safe"},
+    {"text": "https://myaccount.google.com/security", "expected": "safe"},
+    {"text": "https://www.coursera.org/learn/machine-learning", "expected": "safe"},
+    {"text": "https://www.bbc.co.uk/news/technology", "expected": "safe"},
+    {"text": "http://paypal-account-verify.top/signin.php?session=8f3a9b1c", "expected": "malicious"},
+    {"text": "http://192.168.45.12:8080/sbi/netbanking/login.html", "expected": "malicious"},
+    {"text": "https://secure-login.amazon.com.account-update.xyz/ap/signin", "expected": "malicious"},
+    {"text": "http://paypa1.com-secure.info/webscr?cmd=_login-submit", "expected": "malicious"},
+    {"text": "https://netflix-billing-update.click/payment/confirm", "expected": "malicious"},
+    {"text": "http://www.google.com@malicious-host.tk/login", "expected": "malicious"},
+    {"text": "https://hdfcbank-kyc-update.online/verify/customer", "expected": "malicious"},
+    {"text": "http://45.33.12.200/wp-content/uploads/icici/login.php", "expected": "malicious"},
+    {"text": "https://xn--pypal-4ve.com/account/verify", "expected": "malicious"},
+    {"text": "https://income-tax-refund-claim.work/aadhaar/verify-otp", "expected": "malicious"},
+    {"text": "http://microsoft-office365.support-desk.top/auth?redirect=http%3A%2F%2Fevil.example%2Fcollect", "expected": "malicious"},
+    {"text": "https://irctc-refund-ticket.xyz/login", "expected": "malicious"}
+  ],
+  "email": [
+    {"text": "Subject: Meeting notes\n\nHi team,\n\nThanks for joining the sync today. Attached are the notes and action items. Please review them before Friday's demo.\n\nRegards,\nPriya", "expected": "safe"},
+    {"text": "Subject: Your order has shipped\n\nHello Rahul,\n\nYour order #48213 has shipped and should arrive on Thursday. You can track it from your account page at https://www.amazon.in/gp/css/order-history.\n\nThanks for shopping with us.", "expected": "safe"},
+    {"text": "Subject: Assignment reminder\n\nDear students,\n\nThis is a reminder that the networking lab report is due next Monday. Submit it on the college portal. Reach out during office hours if you have questions.\n\nProf. Mehta", "expected": "safe"},
+    {"text": "Subject: Password reset\n\nHi Sneha,\n\nWe received a request to reset your password. If you made this request, use the link in the app settings. If you did not, you can safely ignore this email.\n\nThe Support Team", "expected": "safe"},
+    {"text": "Subject: Weekend hiking?\n\nHey Karan, a few of us are planning a trek this Saturday. Let me know if you want to join. We leave at 6 AM.\n\nCheers, Arjun", "expected": "safe"},
+    {"text": "Subject: URGENT: Your account has been suspended\n\nDear Customer,\n\nWe detected suspicious activity on your bank account. You must verify your identity within 24 hours or your account will be permanently blocked. Click here to confirm your password: http://secure-bank-verify.top/login.php\n\nSecurity Team", "expected": "malicious"},
+    {"text": "Subject: Final notice - unpaid invoice\n\nDear user,\n\nYour payment failed. Update your billing information immediately at http://billing-update.xyz/confirm to avoid legal action. Open the attached invoice and enable macros to view details.", "expected": "malicious"},
+    {"text": "Subject: Request\n\nI am in a meeting and cannot talk. I need you to purchase 5 gift cards of Rs 10,000 each for a client right now and send me the codes. Keep this confidential. Sent from my iPhone", "expected": "malicious"},
+    {"text": "Subject: Congratulations!!!\n\nDear winner, you have been selected for a Rs 25,00,000 lottery prize. To claim your prize send your bank details and processing fee today. Contact our officer immediately.", "expected": "malicious"},
+    {"text": "Subject: Mailbox full\n\nYour mailbox storage is full and incoming mail will be rejected. Sign in now to verify your account and increase your quota: http://mail-quota-upgrade.click/owa", "expected": "malicious"}
+  ],
+  "sms": [
+    {"text": "Hey, are you coming to the library at 5? I saved a seat for you.", "expected": "safe"},
+    {"text": "Rs 1,250 debited from A/c XX4521 on 14-Nov via UPI. If not you, call your bank's official number. -HDFC Bank", "expected": "safe"},
+    {"text": "482913 is your OTP for login. Valid for 10 minutes. Do not share this code with anyone.", "expected": "safe"},
+    {"text": "Your order #77120 is out for delivery today. Track at https://www.flipkart.com/account/orders", "expected": "safe"},
+    {"text": "Reminder: dentist appointment tomorrow at 4 PM. Reply YES to confirm.", "expected": "safe"},
+    {"text": "Dear customer, your SBI account will be blocked today. Update KYC immediately at http://sbi-kyc-update.top/login", "expected": "malicious"},
+    {"text": "Congratulations! You won Rs 50,00,000 in the lucky draw. Claim your prize now: bit.ly/3xYzAb9", "expected": "malicious"},
+    {"text": "Sir, this is from the bank. Please share the OTP you just received to stop a fraudulent transaction.", "expected": "malicious"},
+    {"text": "Your parcel is held at customs. Pay Rs 49 fee immediately to release it: http://post-delivery-fee.xyz/pay", "expected": "malicious"},
+    {"text": "Work from home and earn Rs 5000 daily. No experience needed. WhatsApp 9876543210 now", "expected": "malicious"}
+  ]
+}

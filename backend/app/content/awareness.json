@@ -1,0 +1,60 @@
+{
+  "intro": "Technology can block many attacks, but most successful ones still rely on people. These guides explain the tactics criminals use and how to respond.",
+  "topics": [
+    {
+      "id": "phishing", "title": "Phishing Attacks", "icon": "mail", "level": "Essential",
+      "summary": "Phishing is a fraudulent message (email, SMS, chat, call) that imitates a trusted sender to steal credentials, money or to install malware.",
+      "red_flags": ["Generic greetings such as 'Dear customer'", "Urgent deadlines or threats of account closure", "Links whose real address differs from the displayed text", "Unexpected attachments or 'shared document' requests", "Requests to confirm passwords, OTPs or card details", "Spelling mistakes and unusual sender addresses"],
+      "what_to_do": ["Do not click - open the official site or app yourself", "Hover over links (on desktop) to preview the real address", "Check the full sender address, not just the display name", "Report the message to your IT team or provider and delete it", "If you clicked and entered details, change the password immediately and enable 2FA"],
+      "example": "'Your account will be suspended in 24 hours. Verify now: http://secure-bank-verify.top/login' - the domain is not the bank's, and the deadline is pressure."
+    },
+    {
+      "id": "passwords", "title": "Password Safety", "icon": "key", "level": "Essential",
+      "summary": "Weak or reused passwords are the easiest way into accounts. One breached site can expose every account that shares the password.",
+      "red_flags": ["Reusing the same password across sites", "Passwords based on names, birthdays or keyboard patterns", "Sharing passwords over chat or email", "Saving passwords in plain-text notes", "No second factor on email and banking accounts"],
+      "what_to_do": ["Use a password manager and unique passwords of 14+ characters or a long passphrase", "Turn on two-factor authentication (authenticator app or hardware key preferred over SMS)", "Check whether your email appears in known breaches (e.g. haveibeenpwned.com)", "Change passwords immediately after a suspected compromise", "Never type your password after following a link from a message"],
+      "example": "A passphrase like 'purple-tiger-coffee-bridge-27' is far stronger and easier to remember than 'P@ssw0rd1'."
+    },
+    {
+      "id": "social-engineering", "title": "Social Engineering", "icon": "users", "level": "Essential",
+      "summary": "Social engineering manipulates emotions such as fear, greed, curiosity or helpfulness to make people bypass security on their own.",
+      "red_flags": ["Callers claiming to be bank, police, courier or tech-support staff", "Requests that must be done 'right now' and 'in secret'", "Appeals to authority (CEO, officer) or sympathy (relative in trouble)", "Offers that are too good to be true", "Pressure to install remote-access apps"],
+      "what_to_do": ["Slow down - urgency is the attacker's main weapon", "Verify the person through a separate, known channel (call the number on your card)", "Never install remote-access software at a stranger's request", "Agree a family 'safe word' for emergency money requests", "Tell someone you trust before sending money"],
+      "example": "'Hi mom, this is my new number, send money urgently.' Call your relative on their old number before acting."
+    },
+    {
+      "id": "fake-websites", "title": "Fake Websites", "icon": "globe", "level": "Intermediate",
+      "summary": "Cloned shops, banks and login pages look identical to the real thing but are hosted on look-alike domains controlled by attackers.",
+      "red_flags": ["Misspelt or look-alike domains (paypa1.com, amaz0n-support.top)", "Brand names used as subdomains of unrelated domains (paypal.login.example.xyz)", "IP addresses instead of domain names", "Brand-new sites with prices far below market", "A padlock icon is NOT proof of safety - phishing sites also use HTTPS"],
+      "what_to_do": ["Type addresses yourself or use bookmarks for banks and shops", "Read the domain from right to left: the part before the first single '/' and the last two labels matter", "Search for reviews and the company's registered contact details", "Use payment methods with buyer protection", "Let CyberShield analyse a suspicious address before you visit it"],
+      "example": "https://secure-login.amazon.com.account-update.xyz/ - the real domain is account-update.xyz, not amazon.com."
+    },
+    {
+      "id": "payment-fraud", "title": "Online Payment Fraud", "icon": "card", "level": "Intermediate",
+      "summary": "Fraudsters trick victims into paying or approving payments through fake invoices, fake refunds, QR codes, UPI collect requests and cloned payment pages.",
+      "red_flags": ["Being asked to PAY in order to RECEIVE money (QR code / collect request)", "Refunds that require your UPI PIN, card number or OTP", "Invoices from unknown vendors or changed bank details 'from your supplier'", "Pressure to use gift cards, crypto or wire transfers", "Payment pages opened from a message rather than the official app"],
+      "what_to_do": ["Remember: you never enter a PIN to receive money", "Confirm payee details by phone using a number you already know", "Use official apps and enable transaction alerts and limits", "Report fraud to your bank at once - quick action improves chances of recovery", "In India: report at cybercrime.gov.in or call 1930"],
+      "example": "'Accept the collect request to receive your Rs 5,000 refund' - accepting sends money OUT of your account."
+    },
+    {
+      "id": "otp-scams", "title": "OTP Scams", "icon": "lock", "level": "Essential",
+      "summary": "One-time passwords authorise logins and payments. Scammers talk victims into reading them out, or intercept them via fake pages.",
+      "red_flags": ["'I sent an OTP by mistake - please return it'", "Callers claiming to be bank staff who need the OTP to 'cancel' a transaction", "OTP requested together with KYC or reward claims", "Fake login pages that ask for the OTP immediately", "SIM-swap warnings: sudden loss of mobile network"],
+      "what_to_do": ["Never share an OTP, PIN or CVV with anyone - including 'bank employees'", "Read the OTP message: it states what you are authorising", "Hang up and call the bank on its official number", "Contact your mobile operator at once if your SIM suddenly stops working", "Prefer authenticator-app or hardware-key 2FA for important accounts"],
+      "example": "'482913 is your OTP for payment of Rs 49,999. Do not share it.' If you did not start that payment, someone else did - do not read it out."
+    },
+    {
+      "id": "safe-browsing", "title": "Safe Browsing Practices", "icon": "shield", "level": "Essential",
+      "summary": "A few habits remove most everyday web risks.",
+      "red_flags": ["Outdated browser, OS or plug-ins", "Installing software or extensions from unofficial sources", "Ignoring browser security warnings", "Using public Wi-Fi for banking without protection", "Granting notification or permission prompts to unknown sites"],
+      "what_to_do": ["Enable automatic updates for OS, browser and apps", "Download software only from official stores or vendor sites", "Never ignore a browser 'deceptive site' warning", "Use a VPN or mobile data on public Wi-Fi and avoid sensitive logins", "Use separate email addresses for banking and for sign-ups, and back up important data"],
+      "example": "If a pop-up says 'Your device is infected - call this number', close the tab. It is a scam."
+    }
+  ],
+  "quiz": [
+    {"q": "A message says your bank account will be blocked in 2 hours unless you click a link. What should you do?", "options": ["Click quickly to avoid being blocked", "Ignore the link and contact the bank via its official app or number", "Reply asking for details"], "answer": 1, "why": "Real banks do not threaten with short deadlines over SMS links. Always verify through official channels."},
+    {"q": "Who may legitimately ask you for your OTP?", "options": ["Bank customer-care staff", "A delivery agent", "Nobody"], "answer": 2, "why": "An OTP is meant only for you to enter yourself on the official page or app."},
+    {"q": "Is the padlock icon proof that a website is safe?", "options": ["Yes, always", "No, it only means the connection is encrypted", "Only on mobile"], "answer": 1, "why": "Phishing sites can obtain HTTPS certificates too. Check the domain itself."},
+    {"q": "Which URL is most likely the real PayPal?", "options": ["https://paypal.com.secure-login.xyz", "https://www.paypal.com/signin", "http://paypa1.com-verify.info"], "answer": 1, "why": "The registered domain is the part right before the first '/': paypal.com in the second option."}
+  ]
+}
