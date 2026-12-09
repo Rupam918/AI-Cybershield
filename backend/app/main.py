@@ -70,7 +70,9 @@ for r in (auth.router, scans.router, dashboard.router, content.router, admin.rou
     app.include_router(r)
 
 
-@app.get("/api/health")
-def health():
-    rep = predictor.model_report()
-    return {"status": "ok", "models_ready": predictor.models_ready(), "demo_mode_model": rep.get("demo_mode", True)}
+@app.get("/health")
+async def health_check():
+    return {
+        "status": "healthy",
+        "message": "AI CyberShield backend is running"
+    }
