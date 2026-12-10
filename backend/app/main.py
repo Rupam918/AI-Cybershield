@@ -41,9 +41,15 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="AI CyberShield API", version="1.0.0", lifespan=lifespan,
               description="Defensive phishing / scam detection. Static analysis only - URLs are never fetched.")
 
-app.add_middleware(CORSMiddleware, allow_origins=config.CORS_ORIGINS, allow_credentials=False,
-                   allow_methods=["GET", "POST", "DELETE"], allow_headers=["Authorization", "Content-Type"])
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://YOUR-SITE.netlify.app"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.middleware("http")
 async def security_headers(request: Request, call_next):
