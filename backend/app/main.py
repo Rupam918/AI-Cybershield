@@ -44,7 +44,7 @@ app = FastAPI(title="AI CyberShield API", version="1.0.0", lifespan=lifespan,
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "https://YOUR-SITE.netlify.app"
+        "https://agent-6b1a393adba98b8ae70c3--ai-cybershield-oi49.netlify.app/"
     ],
     allow_credentials=True,
     allow_methods=["*"],
