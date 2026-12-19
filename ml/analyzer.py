@@ -31,7 +31,7 @@ def _model_block(kind: str) -> dict:
     return {
         "name": m.get("algorithm", "unknown"), "version": rep.get("version", "?"), "demo_mode": rep.get("demo_mode", True),
         "data_source": m.get("data_source", "synthetic"),
-        "notice": rep.get("disclaimer", "DEMO MODEL - not production-grade."),
+        "notice": rep.get("disclaimer", " - not production-grade."),
     }
 
 

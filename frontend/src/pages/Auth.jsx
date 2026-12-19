@@ -39,7 +39,7 @@ export default function Auth({ mode }) {
           </div>
           <ErrorNote>{err}</ErrorNote>
           <button className="btn-primary w-full" disabled={busy}>{busy ? 'Please wait…' : isReg ? 'Create account' : 'Sign in'}</button>
-          <div className="flex items-center gap-3 text-xs text-slate-600"><span className="h-px flex-1 bg-white/10" />or<span className="h-px flex-1 bg-white/10" /></div>
+          <div className="flex items-center gap-3 text-xs text-slate-600"><span className="h-px flex-1 bg-ink/10" />or<span className="h-px flex-1 bg-ink/10" /></div>
           <button type="button" className="btn-ghost w-full" onClick={tryDemo} disabled={busy}>Continue with demo account</button>
           <p className="text-center text-sm text-slate-400">{isReg ? <>Already registered? <Link className="text-cyan-300 hover:underline" to="/login">Sign in</Link></> : <>New here? <Link className="text-cyan-300 hover:underline" to="/register">Create an account</Link></>}</p>
           <p className="text-center text-[11px] text-slate-600">Use a throw-away password - do not reuse a real banking password in a demo project.</p>

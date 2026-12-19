@@ -15,8 +15,8 @@ export default function FeedbackBox({ scanId }) {
   };
   if (state === 'done') return <div className="rounded-xl border border-emerald-400/30 bg-emerald-400/10 p-4 text-sm text-emerald-200">Thank you! Your feedback helps us measure false positives and false negatives.</div>;
   return (
-    <div className="rounded-xl border border-white/[0.07] bg-navy-900/60 p-4">
-      <div className="mb-3 text-sm font-medium text-white">Was this result helpful?</div>
+    <div className="rounded-xl border border-ink/[0.07] bg-navy-900/60 p-4">
+      <div className="mb-3 text-sm font-medium text-ink">Was this result helpful?</div>
       <div className="flex flex-wrap items-center gap-4">
         <div className="flex gap-2">
           <button className={`btn-ghost !py-1.5 ${ok === true ? '!border-emerald-400/60 !text-emerald-300' : ''}`} onClick={() => setOk(true)}>Correct</button>

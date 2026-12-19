@@ -1,7 +1,7 @@
 import { Bar, Doughnut, Line } from 'react-chartjs-2';
 import { TYPE_COLORS, TYPE_LABEL, VERDICTS, VERDICT_COLORS } from '../lib/chart';
 
-const grid = { grid: { color: 'rgba(148,163,184,0.08)' }, border: { display: false } };
+const grid = { grid: { color: 'rgba(15,23,32,0.08)' }, border: { display: false } };
 const noGrid = { grid: { display: false }, border: { display: false } };
 const base = { responsive: true, maintainAspectRatio: false };
 
@@ -9,9 +9,9 @@ export function VerdictDoughnut({ data }) {
   const total = VERDICTS.reduce((a, v) => a + (data[v] || 0), 0);
   return (
     <div className="relative h-60">
-      <Doughnut data={{ labels: VERDICTS, datasets: [{ data: VERDICTS.map((v) => data[v] || 0), backgroundColor: VERDICTS.map((v) => VERDICT_COLORS[v]), borderColor: '#0a1329', borderWidth: 3, hoverOffset: 6 }] }}
+      <Doughnut data={{ labels: VERDICTS, datasets: [{ data: VERDICTS.map((v) => data[v] || 0), backgroundColor: VERDICTS.map((v) => VERDICT_COLORS[v]), borderColor: '#ffffff', borderWidth: 3, hoverOffset: 6 }] }}
         options={{ ...base, cutout: '68%', plugins: { legend: { position: 'bottom' } } }} />
-      <div className="pointer-events-none absolute inset-x-0 top-[40%] text-center"><div className="font-display text-3xl text-white">{total}</div><div className="text-[11px] uppercase tracking-widest text-slate-500">scans</div></div>
+      <div className="pointer-events-none absolute inset-x-0 top-[40%] text-center"><div className="font-display text-3xl text-ink">{total}</div><div className="text-[11px] uppercase tracking-widest text-slate-500">scans</div></div>
     </div>
   );
 }

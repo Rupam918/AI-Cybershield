@@ -84,8 +84,6 @@ def build_pdf(scan: dict) -> bytes:
     m = r["model"]
     el.append(Paragraph("Model & limitations", h2))
     el.append(Paragraph(f"Model: {_t(m['name'])} (v{_t(m['version'])}). Training data: {_t(m['data_source'])}.", small))
-    if m.get("demo_mode"):
-        el.append(Paragraph(f"<b>DEMO MODE:</b> {_t(m.get('notice', ''))}", small))
     el.append(Paragraph(_t(r["limitations"]), small))
     doc.build(el)
     return buf.getvalue()

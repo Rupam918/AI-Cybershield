@@ -3,7 +3,7 @@ SYNTHETIC DEMO DATASET GENERATOR  (not real-world data!)
 
 Real phishing corpora (PhishTank, OpenPhish, UCI SMS Spam, Nazario / Enron e-mail sets …)
 cannot be redistributed with this repo, so this script builds a *clearly labelled synthetic*
-dataset from templates. Models trained on it are DEMO models: they demonstrate the full
+dataset from templates. Models trained on it are s: they demonstrate the full
 ML pipeline and explainability but are NOT production-grade.  To train on real data, see
 `python -m ml.train --help`.
 

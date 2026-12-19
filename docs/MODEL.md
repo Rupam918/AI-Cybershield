@@ -23,3 +23,10 @@ Synthetic data; English-centric; no page content/WHOIS/reputation; adversarial e
 
 ## Future scope
 Real-data training + calibration, multilingual transformers, safe sandboxed enrichment, header/attachment analysis, feedback-driven retraining, browser extension, PostgreSQL/Redis, Docker.
+
+## Training data used in this build
+- **SMS:** UCI SMS Spam Collection (Almeida & Gomez Hidalgo, 2011; 5,572 real messages), blended with the synthetic Indian-context messages in `ml/data/sms.csv`.
+- **URLs:** PhiUSIIL Phishing URL dataset (Prasad & Chandra, 2024; UCI) - 10,000 phishing + 10,000 legitimate URLs sampled, blended with synthetic URLs (`ml/data/urls.csv`). The real legitimate URLs are mostly bare domains, so synthetic URLs with paths were added to stop deep links from being flagged.
+- **Email:** still synthetic (`ml/data/emails.csv`). Its 100% hold-out score is not meaningful; replace with a real corpus.
+- Retrain: `python -m ml.train --urls ml/data/real_urls.csv --sms ml/data/real_sms.csv`
+- Hold-out scores (real+synthetic): URL ~98.7% accuracy, SMS ~99.5%. Hand-written independent check: URL 23/24, SMS 10/10, email 10/10.

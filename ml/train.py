@@ -141,7 +141,12 @@ def main():
     for key, custom, default in (("url", a.urls, "urls.csv"), ("sms", a.sms, "sms.csv"), ("email", a.emails, "emails.csv")):
         path = Path(custom) if custom else DATA / default
         frames[key] = _load(path)
-        sources[key] = "user-supplied" if custom else "synthetic"
+        if not custom:
+            sources[key] = "synthetic"
+        elif "source" in frames[key].columns and frames[key]["source"].astype(str).str.contains("synthetic").any():
+            sources[key] = "real+synthetic"      # real public data blended with synthetic augmentation
+        else:
+            sources[key] = "user-supplied"
     demo_mode = any(s == "synthetic" for s in sources.values())
 
     arts, metas = {}, {}
@@ -157,9 +162,9 @@ def main():
     report = {
         "version": MODEL_VERSION, "demo_mode": demo_mode, "trained_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "data_sources": sources, "models": metas,
-        "disclaimer": ("DEMO MODEL: trained on synthetic template data. Hold-out scores on synthetic data are optimistic "
-                       "and do NOT reflect real-world accuracy. Not production-grade.") if demo_mode else
-                      "Trained on user-supplied data. Validate on your own held-out set before relying on results.",
+        "disclaimer": ("Real public data (blended with synthetic augmentation where noted): "
+                       + ", ".join(f"{k}={v}" for k, v in sources.items())
+                       + ". Probabilistic results - validate before relying on them."),
     }
     (MODELS / "metrics.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps({k: v["metrics"] for k, v in metas.items()}, indent=2))

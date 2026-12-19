@@ -1,16 +1,18 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
-import Icon from '../components/Icon';
 import Logo from '../components/Logo';
 import { useAuth } from '../context/AuthContext';
 
-const FEATURES = [
-  ['link', 'Phishing URL Detector', 'Random-Forest model over 35 lexical features: look-alike domains, IP hosts, deep subdomains, risky TLDs.'],
-  ['mail', 'Email Phishing Analyzer', 'TF-IDF NLP + logistic regression. Highlights urgency, credential requests and impersonation phrases.'],
-  ['message', 'SMS Scam Detector', 'Catches fake rewards, OTP requests, KYC and courier-fee scams, and checks every embedded link.'],
-  ['eye', 'Explainable AI', 'Every verdict lists the indicators that pushed the score up or down - no black box.'],
-  ['chart', 'Security Dashboard', 'Scan history, threat distribution and statistics, plus downloadable PDF reports.'],
-  ['book', 'Awareness Center', 'Short guides on phishing, OTP scams, password safety and payment fraud.'],
+const CHECKS = [
+  ['Links', 'Spots look-alike domains, raw IP addresses, stacked subdomains and risky endings, without opening the page.'],
+  ['Emails', 'Reads the wording for urgency, password requests and someone pretending to be your bank.'],
+  ['SMS and WhatsApp', 'Flags fake rewards, OTP requests, KYC deadlines and courier-fee tricks, and checks every link inside.'],
+];
+
+const FLAGS = [
+  ['Urgency', 'Rush the reader before they think.'],
+  ['OTP request', 'No real bank asks for it.'],
+  ['Shortened link', 'Hides where it really goes.'],
 ];
 
 export default function Landing() {
@@ -21,63 +23,60 @@ export default function Landing() {
   const tryDemo = async () => { setBusy(true); setErr(''); try { await demo(); nav('/dashboard'); } catch (e) { setErr(e.message); setBusy(false); } };
 
   return (
-    <div className="relative overflow-hidden bg-navy-950">
-      <div className="grid-bg pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
-      <div className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[48rem] -translate-x-1/2 rounded-full bg-cyan-500/20 blur-[120px]" />
-      <header className="relative mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
+    <div className="bg-navy-950">
+      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
         <Logo />
         <nav className="flex items-center gap-2">
-          <a href="#features" className="hidden px-3 text-sm text-slate-400 hover:text-white sm:block">Features</a>
-          <a href="#how" className="hidden px-3 text-sm text-slate-400 hover:text-white sm:block">How it works</a>
-          {user ? <Link to="/dashboard" className="btn-primary">Open dashboard</Link> : <><Link to="/login" className="btn-ghost">Sign in</Link><Link to="/register" className="btn-primary hidden sm:inline-flex">Get started</Link></>}
+          <a href="#checks" className="hidden px-3 text-sm font-medium text-slate-300 hover:text-ink sm:block">What it checks</a>
+          {user ? <Link to="/dashboard" className="btn-primary">Open dashboard</Link> : <><Link to="/login" className="btn-ghost">Sign in</Link><Link to="/register" className="btn-primary hidden sm:inline-flex">Create account</Link></>}
         </nav>
       </header>
 
-      <section className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-20 pt-10 lg:grid-cols-2 lg:pt-16">
-        <div className="fade-up">
-          <span className="chip border-cyan-400/30 text-cyan-200"><span className="h-1.5 w-1.5 animate-glow rounded-full bg-cyan-400" />Defensive cybersecurity · Explainable AI</span>
-          <h1 className="h-display mt-5 text-4xl leading-[1.08] sm:text-6xl">Spot phishing <span className="bg-gradient-to-r from-cyan-300 to-blue-500 bg-clip-text text-transparent">before it spots you.</span></h1>
-          <p className="mt-5 max-w-xl text-lg text-slate-400">AI CyberShield analyses URLs, emails and SMS messages with machine learning, scores the threat from 0 to 100 and tells you exactly <i>why</i> - without ever opening the link.</p>
+      <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-10 lg:grid-cols-[1.05fr_1fr] lg:pt-16">
+        <div>
+          <h1 className="h-display text-5xl leading-[1.02] sm:text-7xl">Paste it before you tap it.</h1>
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-slate-300">Got a message about a blocked account, a prize or a delivery fee? Paste the link, email or SMS here. You get a risk score from 0 to 100 and the exact words that gave it away.</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <button className="btn-primary !px-6 !py-3" onClick={tryDemo} disabled={busy}>{busy ? 'Starting…' : 'Try live demo'}</button>
-            <Link to="/register" className="btn-ghost !px-6 !py-3">Create free account</Link>
+            <button className="btn-primary !px-6 !py-3" onClick={tryDemo} disabled={busy}>{busy ? 'Opening…' : 'Try it with sample messages'}</button>
+            <Link to="/register" className="btn-ghost !px-6 !py-3">Create account</Link>
           </div>
-          {err && <p className="mt-3 text-sm text-red-300">{err}</p>}
-          <p className="mt-4 text-xs text-slate-500">Demo mode uses a model trained on synthetic data - for learning and evaluation, not production defence.</p>
+          {err && <p role="alert" className="mt-3 text-sm text-red-300">{err}</p>}
+          <p className="mt-5 max-w-md text-sm text-slate-500">Nothing you paste is opened or visited. OTPs and card numbers are blanked out before analysis.</p>
         </div>
 
-        <div className="relative mx-auto h-[22rem] w-[22rem] max-w-full sm:h-[26rem] sm:w-[26rem]" aria-hidden="true">
-          <div className="absolute inset-0 rounded-full border border-cyan-400/20" /><div className="absolute inset-8 rounded-full border border-cyan-400/20" /><div className="absolute inset-16 rounded-full border border-cyan-400/20" />
-          <div className="absolute inset-0 animate-sweep rounded-full" style={{ background: 'conic-gradient(from 0deg, rgba(34,211,238,0) 0deg, rgba(34,211,238,.35) 60deg, rgba(34,211,238,0) 61deg)' }} />
-          <div className="absolute inset-0 grid place-items-center"><div className="grid h-28 w-28 place-items-center rounded-3xl border border-cyan-400/40 bg-navy-850 shadow-[0_0_60px_-10px_rgba(34,211,238,.7)]"><Logo size={64} text={false} /></div></div>
-          {[['paypa1-secure.top', 97, 'High Risk', 'text-red-300 border-red-400/40', 'left-0 top-6'], ['wikipedia.org', 4, 'Safe', 'text-emerald-300 border-emerald-400/40', 'right-0 top-24'], ['KYC update! bit.ly/x9', 81, 'High Risk', 'text-red-300 border-red-400/40', 'left-2 bottom-16'], ['hr@company.in', 18, 'Safe', 'text-emerald-300 border-emerald-400/40', 'right-4 bottom-4']].map(([t, s, v, c, pos], i) => (
-            <div key={t} className={`absolute ${pos} animate-floaty rounded-xl border bg-navy-900/90 px-3 py-2 text-xs shadow-xl ${c}`} style={{ animationDelay: `${i * 0.7}s` }}><div className="font-mono">{t}</div><div className="mt-0.5 text-[10px] opacity-80">{v} · {s}/100</div></div>
-          ))}
+        <figure className="relative mx-auto w-full max-w-md" aria-label="Example of a flagged scam SMS with annotations">
+          <div className="rounded-xl border border-ink/20 bg-white p-5 shadow-[6px_6px_0_rgba(15,23,32,.9)]">
+            <div className="flex items-center justify-between border-b border-ink/10 pb-3 text-xs text-slate-500"><span className="font-mono">VM-HDFCBK</span><span>Today, 9:41 am</span></div>
+            <p className="mt-4 text-[15px] leading-8 text-ink">
+              Dear customer, your account will be <span className="mark">blocked today</span>. Complete KYC now at <span className="mark font-mono text-sm">bit.ly/hdfc-kyc9</span> and <span className="mark">share the OTP</span> you receive.
+            </p>
+            <div className="mt-5 flex items-center justify-between rounded-lg bg-red-400/10 px-4 py-3">
+              <div><div className="text-sm font-semibold text-red-300">High Risk</div><div className="text-xs text-slate-400">3 red flags found</div></div>
+              <div className="font-display text-4xl font-bold tabular-nums text-red-300">94<span className="text-base font-medium text-slate-500">/100</span></div>
+            </div>
+          </div>
+          <ul className="mt-5 space-y-2.5">
+            {FLAGS.map(([t, d]) => <li key={t} className="flex gap-3 text-sm"><span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-red-400" /><span><b className="font-semibold text-ink">{t}.</b> <span className="text-slate-400">{d}</span></span></li>)}
+          </ul>
+        </figure>
+      </section>
+
+      <section id="checks" className="border-y border-ink/[0.12] bg-white">
+        <div className="mx-auto grid max-w-6xl gap-px px-5 py-16 md:grid-cols-3 md:gap-10">
+          {CHECKS.map(([t, d]) => <div key={t} className="py-4 md:border-l md:border-ink/[0.14] md:pl-6"><h2 className="font-display text-xl font-bold text-ink">{t}</h2><p className="mt-2 text-[15px] leading-relaxed text-slate-400">{d}</p></div>)}
         </div>
       </section>
 
-      <section id="features" className="relative mx-auto max-w-6xl px-5 py-16">
-        <h2 className="h-display text-center text-3xl">Everything in one defensive toolkit</h2>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map(([i, t, d]) => <div key={t} className="card card-pad transition hover:-translate-y-1 hover:border-cyan-400/30"><span className="grid h-10 w-10 place-items-center rounded-xl bg-cyan-400/10 text-cyan-300"><Icon name={i} /></span><h3 className="mt-4 font-display text-lg text-white">{t}</h3><p className="mt-1.5 text-sm text-slate-400">{d}</p></div>)}
+      <section className="mx-auto max-w-6xl px-5 py-16">
+        <div className="grid gap-8 lg:grid-cols-2">
+          <div><h2 className="h-display text-3xl">Every verdict shows its reasons</h2><p className="mt-3 max-w-md leading-relaxed text-slate-400">You see which phrases were marked, how sure the model is, and what to do next. Keep a history of your checks and download any result as a PDF.</p></div>
+          <div className="flex flex-col items-start justify-center gap-3 lg:items-end">
+            <button className="btn-primary !px-6 !py-3" onClick={tryDemo} disabled={busy}>Try it with sample messages</button>
+            <p className="text-sm text-slate-500">No sign-up needed for the sample account.</p>
+          </div>
         </div>
       </section>
-
-      <section id="how" className="relative mx-auto max-w-6xl px-5 py-16">
-        <h2 className="h-display text-center text-3xl">How it works</h2>
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
-          {[['1', 'Paste', 'Submit a URL, email or message. Secrets such as OTPs and card numbers are redacted first.'], ['2', 'Analyse', 'Features are extracted statically and fed to scikit-learn models. Nothing is fetched or executed.'], ['3', 'Understand', 'Get a 0-100 risk score, separate confidence, highlighted phrases and what to do next.']].map(([n, t, d]) => <div key={n} className="card card-pad"><div className="font-display text-4xl text-cyan-400/40">{n}</div><h3 className="mt-2 font-display text-xl text-white">{t}</h3><p className="mt-1 text-sm text-slate-400">{d}</p></div>)}
-        </div>
-      </section>
-
-      <section className="relative mx-auto max-w-4xl px-5 pb-20">
-        <div className="card card-pad text-center" style={{ boxShadow: '0 0 80px -40px #22d3ee' }}>
-          <h2 className="h-display text-2xl">Ready to evaluate?</h2>
-          <p className="mx-auto mt-2 max-w-xl text-sm text-slate-400">One click opens a demo account pre-loaded with sample test cases for URLs, emails and SMS.</p>
-          <button className="btn-primary mt-5 !px-6 !py-3" onClick={tryDemo} disabled={busy}>Launch demo</button>
-        </div>
-      </section>
-      <footer className="relative border-t border-white/[0.06] px-5 py-6 text-center text-xs text-slate-500">AI CyberShield · B.Tech Cybersecurity project · Static analysis only - detections can be wrong; always verify through official channels.</footer>
+      <footer className="border-t border-ink/[0.12] px-5 py-6 text-center text-xs text-slate-500">Results are estimates and can be wrong. When in doubt, contact the company through its official app or website.</footer>
     </div>
   );
 }

@@ -21,16 +21,16 @@ export default function RiskMeter({ score = 0, verdict = 'Safe', size = 280 }) {
     <div className="relative mx-auto" style={{ width: size, maxWidth: '100%' }} role="img" aria-label={`Risk score ${Math.round(score)} out of 100: ${verdict}`}>
       <svg viewBox="0 0 220 135" className="w-full overflow-visible">
         <defs><filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter></defs>
-        <path d={arc(0, 100)} stroke="rgba(148,163,184,0.12)" strokeWidth="16" fill="none" strokeLinecap="round" />
-        <path d={arc(0.5, 34.5)} stroke="#34d399" strokeWidth="16" fill="none" opacity=".85" strokeLinecap="round" />
-        <path d={arc(35.5, 64.5)} stroke="#fbbf24" strokeWidth="16" fill="none" opacity=".85" strokeLinecap="round" />
-        <path d={arc(65.5, 99.5)} stroke="#f87171" strokeWidth="16" fill="none" opacity=".85" strokeLinecap="round" />
+        <path d={arc(0, 100)} stroke="rgba(15,23,32,0.08)" strokeWidth="16" fill="none" strokeLinecap="round" />
+        <path d={arc(0.5, 34.5)} stroke="#1b9558" strokeWidth="16" fill="none" strokeLinecap="round" />
+        <path d={arc(35.5, 64.5)} stroke="#c78200" strokeWidth="16" fill="none" strokeLinecap="round" />
+        <path d={arc(65.5, 99.5)} stroke="#d33f33" strokeWidth="16" fill="none" strokeLinecap="round" />
         {[0, 35, 65, 100].map((t) => { const [x, y] = pt(t, R + 20); return <text key={t} x={x} y={y + 4} textAnchor="middle" fontSize="9" fill="#64748b">{t}</text>; })}
         <g style={{ transform: `rotate(${shown * 1.8}deg)`, transformOrigin: `${CX}px ${CY}px`, transition: 'transform 1.1s cubic-bezier(.2,.8,.2,1)' }} filter="url(#glow)">
           <line x1={CX} y1={CY} x2={CX - R + 14} y2={CY} stroke={color} strokeWidth="3.5" strokeLinecap="round" />
           <circle cx={CX - R + 10} cy={CY} r="4.5" fill={color} />
         </g>
-        <circle cx={CX} cy={CY} r="9" fill="#0a1329" stroke={color} strokeWidth="3" />
+        <circle cx={CX} cy={CY} r="9" fill="#ffffff" stroke={color} strokeWidth="3" />
       </svg>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 text-center">
         <div className="font-display text-5xl font-semibold leading-none tabular-nums" style={{ color }}>{num}</div>

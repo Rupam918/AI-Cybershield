@@ -28,7 +28,7 @@ export default function HighlightedText({ text, highlights = [], flags = [] }) {
   const cats = [...new Set(hs.map((h) => h.category))];
   return (
     <div>
-      <div className="max-h-72 overflow-auto whitespace-pre-wrap break-words rounded-xl border border-white/[0.07] bg-navy-900/80 p-4 font-mono text-[13px] leading-7 text-slate-300">{parts}</div>
+      <div className="max-h-72 overflow-auto whitespace-pre-wrap break-words rounded-xl border border-ink/[0.07] bg-navy-900/80 p-4 font-mono text-[13px] leading-7 text-slate-300">{parts}</div>
       {cats.length > 0 && <div className="mt-2 flex flex-wrap gap-1.5">{cats.map((c) => <span key={c} className={`rounded-full px-2 py-0.5 text-[11px] ${COLORS[c] || COLORS.model}`}>{label[c] || c}</span>)}</div>}
     </div>
   );

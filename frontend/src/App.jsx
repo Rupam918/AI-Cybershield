@@ -2,7 +2,6 @@ import { Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
 import RequireAuth from './components/RequireAuth';
 import ScannerPage from './components/ScannerPage';
-import About from './pages/About';
 import Admin from './pages/Admin';
 import Auth from './pages/Auth';
 import Awareness from './pages/Awareness';
@@ -26,7 +25,6 @@ export default function App() {
           <Route path="/history" element={<History />} />
           <Route path="/reports" element={<Reports />} />
           <Route path="/awareness" element={<Awareness />} />
-          <Route path="/about" element={<About />} />
           <Route element={<RequireAuth admin />}><Route path="/admin" element={<Admin />} /></Route>
         </Route>
       </Route>

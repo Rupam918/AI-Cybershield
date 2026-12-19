@@ -41,8 +41,8 @@ export default function ScannerPage({ kind }) {
           <button className="btn-primary" disabled={busy || !value.trim()}>{busy ? 'Analysing…' : <><Icon name={c.icon} className="h-4 w-4" />{c.btn}</>}</button>
         </div>
         {samples.length > 0 && (
-          <div className="mt-4 border-t border-white/[0.06] pt-4">
-            <div className="label">Demo mode - load a sample test case</div>
+          <div className="mt-4 border-t border-ink/[0.06] pt-4">
+            <div className="label">Load a sample test case</div>
             <div className="flex flex-wrap gap-2">
               {samples.map((s, i) => <button type="button" key={i} onClick={() => { setValue(s.text); setScan(null); }} className={`chip hover:border-cyan-400/50 ${s.expected === 'malicious' ? 'text-red-200' : 'text-emerald-200'}`} title={s.text}>{s.expected === 'malicious' ? '⚠' : '✓'} {s.text.replace(/^Subject:\s*/, '').slice(0, 34)}…</button>)}
             </div>
