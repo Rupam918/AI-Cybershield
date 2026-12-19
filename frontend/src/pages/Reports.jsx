@@ -23,7 +23,7 @@ export default function Reports() {
       <div className="grid gap-4 lg:grid-cols-2">
         <Card title="Risk-score distribution" note="How scores spread across all scans."><Histogram hist={t.risk_histogram} /></Card>
         <Card title="Verdicts by scan type" note="Which channel produced the most threats."><MatrixBar matrix={t.matrix} /></Card>
-        <Card title="Most common model indicators" note="Indicators that raised risk most often (excludes style features)."><HBar rows={t.top_indicators} color="#22d3ee" /></Card>
+        <Card title="Most common model indicators" note="Indicators that raised risk most often (excludes style features)."><HBar rows={t.top_indicators} color="#4d86ff" /></Card>
         <Card title="Most common social-engineering tactics" note="Rule-based tactic labels found in messages."><HBar rows={t.top_tactics} color="#f87171" /></Card>
         <Card title="30-day activity" className="lg:col-span-2"><Timeline timeline={t.timeline} /></Card>
       </div>

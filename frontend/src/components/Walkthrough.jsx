@@ -22,7 +22,7 @@ export default function Walkthrough({ slides, interval = 7000 }) {
   return (
     <div role="region" aria-roledescription="carousel" aria-label="How a check works" tabIndex={0} onKeyDown={onKey}
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
-      <div className="overflow-hidden rounded-2xl border border-ink/[0.12] bg-white" onPointerDown={down} onPointerUp={up} style={{ touchAction: 'pan-y' }}>
+      <div className="overflow-hidden rounded-2xl border border-ink/[0.1] bg-navy-850/60 shadow-[0_30px_80px_-40px_rgba(47,102,245,.7),inset_0_1px_0_rgba(255,255,255,.06)] backdrop-blur-xl" onPointerDown={down} onPointerUp={up} style={{ touchAction: 'pan-y' }}>
         <div className="flex transition-transform duration-500 ease-[cubic-bezier(.3,.8,.2,1)]" style={{ transform: `translateX(-${i * 100}%)` }}>
           {slides.map((s, k) => (
             <div key={s.title} className="grid w-full shrink-0 items-center gap-8 p-6 sm:p-10 md:grid-cols-2" role="group" aria-roledescription="slide" aria-label={`${k + 1} of ${n}`} aria-hidden={k !== i}>
@@ -38,7 +38,7 @@ export default function Walkthrough({ slides, interval = 7000 }) {
       </div>
       <div className="mt-4 flex items-center justify-between">
         <div className="flex gap-2" role="tablist" aria-label="Choose a step">
-          {slides.map((s, k) => <button key={s.title} role="tab" aria-selected={k === i} aria-label={`Step ${k + 1}: ${s.title}`} onClick={() => go(k)} className={`h-2 rounded-full transition-all ${k === i ? 'w-8 bg-ink' : 'w-2 bg-ink/25 hover:bg-ink/50'}`} />)}
+          {slides.map((s, k) => <button key={s.title} role="tab" aria-selected={k === i} aria-label={`Step ${k + 1}: ${s.title}`} onClick={() => go(k)} className={`h-2 rounded-full transition-all ${k === i ? 'w-8 bg-cyan-300 shadow-[0_0_12px_rgba(77,134,255,.9)]' : 'w-2 bg-ink/25 hover:bg-ink/50'}`} />)}
         </div>
         <div className="flex gap-2">
           <button className="btn-ghost !p-2.5" onClick={() => go(i - 1)} aria-label="Previous step"><Icon name="chevronLeft" className="h-4 w-4" /></button>

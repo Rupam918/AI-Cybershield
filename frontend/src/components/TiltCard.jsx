@@ -1,14 +1,19 @@
-import { useRef } from 'react';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 
-/** Card that tilts toward the pointer (pure CSS 3D transform). */
-export default function TiltCard({ children, className = '' }) {
-  const ref = useRef(null);
+/** Spring-driven 3D tilt toward the pointer; children can sit on a raised layer with translateZ. */
+export default function TiltCard({ children, className = '', max = 10 }) {
+  const mx = useMotionValue(0), my = useMotionValue(0);
+  const rx = useSpring(useTransform(my, [-0.5, 0.5], [max, -max]), { stiffness: 220, damping: 18 });
+  const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-max, max]), { stiffness: 220, damping: 18 });
   const move = (e) => {
-    const el = ref.current; if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-    el.style.transform = `perspective(700px) rotateY(${x * 14}deg) rotateX(${-y * 14}deg) translateZ(8px)`;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    mx.set((e.clientX - r.left) / r.width - 0.5); my.set((e.clientY - r.top) / r.height - 0.5);
   };
-  const leave = () => { if (ref.current) ref.current.style.transform = ''; };
-  return <div ref={ref} onPointerMove={move} onPointerLeave={leave} className={`transition-transform duration-200 ease-out will-change-transform ${className}`} style={{ transformStyle: 'preserve-3d' }}>{children}</div>;
+  const leave = () => { mx.set(0); my.set(0); };
+  return (
+    <motion.div onPointerMove={move} onPointerLeave={leave} className={className} style={{ rotateX: rx, rotateY: ry, transformPerspective: 900, transformStyle: 'preserve-3d' }} whileHover={{ scale: 1.02 }}>
+      {children}
+    </motion.div>
+  );
 }

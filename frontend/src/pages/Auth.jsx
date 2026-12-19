@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import PageTransition from '../components/PageTransition';
 import Logo from '../components/Logo';
 import { ErrorNote } from '../components/ui';
 import { useAuth } from '../context/AuthContext';
@@ -26,12 +27,11 @@ export default function Auth({ mode }) {
   const tryDemo = async () => { setBusy(true); try { await demo(); go(); } catch (ex) { setErr(ex.message); setBusy(false); } };
 
   return (
-    <div className="relative grid min-h-screen place-items-center overflow-hidden px-4 py-10">
-      <div className="grid-bg pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
-      <div className="relative w-full max-w-md fade-up">
+    <div className="relative z-10 grid min-h-screen place-items-center overflow-hidden px-4 py-10">
+      <PageTransition className="relative w-full max-w-md">
         <Link to="/" className="mb-6 flex justify-center"><Logo size={38} /></Link>
-        <form onSubmit={submit} className="card card-pad space-y-4">
-          <div><h1 className="h-display text-2xl">{isReg ? 'Create your account' : 'Welcome back'}</h1><p className="mt-1 text-sm text-slate-400">{isReg ? 'Passwords are stored as bcrypt hashes.' : 'Sign in to your security dashboard.'}</p></div>
+        <form onSubmit={submit} className="card brackets card-pad space-y-4">
+          <div><h1 className="h-display text-2xl">{isReg ? 'Create your account' : 'Welcome back'}</h1><p className="mt-1 text-sm text-slate-400">{isReg ? 'Your password is stored as a secure hash, never as plain text.' : 'Sign in to see your checks and reports.'}</p></div>
           {isReg && <div><label className="label" htmlFor="name">Name</label><input id="name" className="input" required minLength={2} maxLength={60} value={f.name} onChange={set('name')} autoComplete="name" /></div>}
           <div><label className="label" htmlFor="email">Email</label><input id="email" type="email" className="input" required value={f.email} onChange={set('email')} autoComplete="email" /></div>
           <div><label className="label" htmlFor="pw">Password</label><input id="pw" type="password" className="input" required maxLength={72} value={f.password} onChange={set('password')} autoComplete={isReg ? 'new-password' : 'current-password'} />
@@ -40,11 +40,11 @@ export default function Auth({ mode }) {
           <ErrorNote>{err}</ErrorNote>
           <button className="btn-primary w-full" disabled={busy}>{busy ? 'Please wait…' : isReg ? 'Create account' : 'Sign in'}</button>
           <div className="flex items-center gap-3 text-xs text-slate-600"><span className="h-px flex-1 bg-ink/10" />or<span className="h-px flex-1 bg-ink/10" /></div>
-          <button type="button" className="btn-ghost w-full" onClick={tryDemo} disabled={busy}>Continue with demo account</button>
+          <button type="button" className="btn-ghost w-full" onClick={tryDemo} disabled={busy}>Continue with the sample account</button>
           <p className="text-center text-sm text-slate-400">{isReg ? <>Already registered? <Link className="text-cyan-300 hover:underline" to="/login">Sign in</Link></> : <>New here? <Link className="text-cyan-300 hover:underline" to="/register">Create an account</Link></>}</p>
-          <p className="text-center text-[11px] text-slate-600">Use a throw-away password - do not reuse a real banking password in a demo project.</p>
+          <p className="text-center text-[11px] text-slate-600">Do not reuse your banking password here.</p>
         </form>
-      </div>
+      </PageTransition>
     </div>
   );
 }

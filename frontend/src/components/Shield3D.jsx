@@ -20,7 +20,7 @@ export default function Shield3D({ className = '' }) {
     camera.position.set(0, 0, 10);
     scene.add(new THREE.AmbientLight(0xffffff, 0.9));
     const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(4, 5, 6); scene.add(key);
-    const rim = new THREE.PointLight(0x6a6fff, 40, 20); rim.position.set(-5, -2, 3); scene.add(rim);
+    const rim = new THREE.PointLight(0x4d86ff, 90, 22); rim.position.set(-5, -2, 3); scene.add(rim);
 
     const disposables = [];
     const track = (o) => { disposables.push(o); return o; };
@@ -33,17 +33,24 @@ export default function Shield3D({ className = '' }) {
     s.lineTo(-1.5, 1.35); s.closePath();
     const geo = track(new THREE.ExtrudeGeometry(s, { depth: 0.5, bevelEnabled: true, bevelThickness: 0.1, bevelSize: 0.1, bevelSegments: 4, curveSegments: 28 }));
     geo.center();
-    const body = new THREE.Mesh(geo, track(new THREE.MeshStandardMaterial({ color: 0x0f1720, metalness: 0.55, roughness: 0.32 })));
-    const edges = new THREE.LineSegments(track(new THREE.EdgesGeometry(geo, 35)), track(new THREE.LineBasicMaterial({ color: 0x7f84ff })));
+    const body = new THREE.Mesh(geo, track(new THREE.MeshStandardMaterial({ color: 0x0b1f4d, metalness: 0.85, roughness: 0.22, emissive: 0x0a2a78, emissiveIntensity: 0.35 })));
+    const edges = new THREE.LineSegments(track(new THREE.EdgesGeometry(geo, 35)), track(new THREE.LineBasicMaterial({ color: 0x86a9ff })));
     const checkGeo = track(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(-0.62, 0.05, 0), new THREE.Vector3(-0.18, -0.45, 0), new THREE.Vector3(0.72, 0.55, 0)]), 32, 0.12, 10));
-    const check = new THREE.Mesh(checkGeo, track(new THREE.MeshStandardMaterial({ color: 0x9a9eff, emissive: 0x4348d6, emissiveIntensity: 0.8, roughness: 0.3 })));
+    const check = new THREE.Mesh(checkGeo, track(new THREE.MeshStandardMaterial({ color: 0xbcd0ff, emissive: 0x4d86ff, emissiveIntensity: 1.1, roughness: 0.3 })));
     check.position.z = 0.46;
     const shield = new THREE.Group(); shield.add(body, edges, check); scene.add(shield);
+
+    // Soft blue halo behind the shield
+    const hc = document.createElement('canvas'); hc.width = hc.height = 128;
+    const hg = hc.getContext('2d'); const grad = hg.createRadialGradient(64, 64, 4, 64, 64, 64);
+    grad.addColorStop(0, 'rgba(77,134,255,0.75)'); grad.addColorStop(1, 'rgba(77,134,255,0)'); hg.fillStyle = grad; hg.fillRect(0, 0, 128, 128);
+    const halo = new THREE.Sprite(track(new THREE.SpriteMaterial({ map: track(new THREE.CanvasTexture(hc)), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })));
+    halo.scale.set(6.4, 6.4, 1); halo.position.z = -1.5; scene.add(halo);
 
     // Orbit rings
     const rings = [];
     [3.0, 3.7].forEach((r, i) => {
-      const ring = new THREE.Mesh(track(new THREE.TorusGeometry(r, 0.012, 8, 160)), track(new THREE.MeshBasicMaterial({ color: 0x4348d6, transparent: true, opacity: 0.35 })));
+      const ring = new THREE.Mesh(track(new THREE.TorusGeometry(r, 0.012, 8, 160)), track(new THREE.MeshBasicMaterial({ color: 0x4d86ff, transparent: true, opacity: 0.55 })));
       ring.rotation.x = Math.PI / 2.3 + i * 0.5; ring.rotation.y = i * 0.7; scene.add(ring); rings.push(ring);
     });
 

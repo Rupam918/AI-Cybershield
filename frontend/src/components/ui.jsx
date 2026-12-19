@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import Icon from './Icon';
 import { verdictStyle } from '../lib/format';
 
@@ -28,10 +29,10 @@ export function PageHeader({ title, subtitle, children }) {
 export function StatCard({ label, value, hint, icon, tone = 'cyan' }) {
   const tones = { cyan: 'text-cyan-300 bg-cyan-400/10', green: 'text-emerald-300 bg-emerald-400/10', amber: 'text-amber-300 bg-amber-400/10', red: 'text-red-300 bg-red-400/10', blue: 'text-blue-300 bg-blue-400/10' };
   return (
-    <div className="card card-pad fade-up transition hover:-translate-y-0.5 hover:border-cyan-400/20">
+    <div className="card card-pad fade-up transition duration-300 hover:-translate-y-1">
       <div className="flex items-start justify-between">
-        <div className="text-xs font-medium uppercase tracking-wider text-slate-400">{label}</div>
-        <span className={`rounded-lg p-2 ${tones[tone]}`}><Icon name={icon} className="h-4 w-4" /></span>
+        <div className="text-sm font-semibold text-slate-400">{label}</div>
+        <span className={`rounded-xl p-2.5 shadow-[0_0_24px_-6px_currentColor] ${tones[tone]}`}><Icon name={icon} className="h-4 w-4" /></span>
       </div>
       <div className="mt-3 font-display text-3xl font-semibold tabular-nums text-ink">{value}</div>
       {hint && <div className="mt-1 text-xs text-slate-500">{hint}</div>}
@@ -45,20 +46,23 @@ export function EmptyState({ title, text, children }) {
 
 export function Modal({ open, onClose, title, children, wide }) {
   useEffect(() => {
-    if (!open) return;
+    if (!open) return undefined;
     const onKey = (e) => e.key === 'Escape' && onClose();
     document.addEventListener('keydown', onKey);
     document.body.style.overflow = 'hidden';
     return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = ''; };
   }, [open, onClose]);
-  if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/70 p-3 backdrop-blur-sm sm:p-8" onMouseDown={(e) => e.target === e.currentTarget && onClose()} role="dialog" aria-modal="true" aria-label={title}>
-      <div className={`card relative my-auto w-full ${wide ? 'max-w-4xl' : 'max-w-md'} bg-navy-900 p-5 sm:p-6 fade-up`}>
-        <div className="mb-4 flex items-center justify-between"><h2 className="font-display text-lg text-ink">{title}</h2><button className="btn-ghost !p-2" onClick={onClose} aria-label="Close"><Icon name="x" className="h-4 w-4" /></button></div>
-        {children}
-      </div>
-    </div>
+    <AnimatePresence>
+      {open && (
+        <motion.div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-navy-950/80 p-3 backdrop-blur-md sm:p-8" onMouseDown={(e) => e.target === e.currentTarget && onClose()} role="dialog" aria-modal="true" aria-label={title}
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+          <motion.div className={`card brackets relative my-auto w-full ${wide ? 'max-w-4xl' : 'max-w-md'} !bg-navy-900/90 p-5 sm:p-6`} initial={{ opacity: 0, y: 24, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12, scale: 0.98 }} transition={{ type: 'spring', stiffness: 380, damping: 30 }}>
+            <div className="mb-4 flex items-center justify-between"><h2 className="font-display text-lg text-ink">{title}</h2><button className="btn-ghost !p-2" onClick={onClose} aria-label="Close"><Icon name="x" className="h-4 w-4" /></button></div>
+            {children}
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
-
